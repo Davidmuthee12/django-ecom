@@ -6,7 +6,7 @@ from django.template.loader import render_to_string
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
-from .forms import CreateUserForm
+from .forms import CreateUserForm, LoginForm
 from .token import account_activation_token
 
 
@@ -62,4 +62,5 @@ def email_verification_failed(request):
 
 
 def login(request):
-    return render(request, "users/login.html")
+    form = LoginForm()
+    return render(request, "users/login.html", {"form": form})
