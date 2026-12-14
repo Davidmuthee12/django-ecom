@@ -7,7 +7,7 @@ from django.template.loader import render_to_string
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
-from .forms import CreateUserForm, LoginForm
+from .forms import CreateUserForm, LoginForm, UserUpdateForm
 from .token import account_activation_token
 
 
@@ -83,4 +83,15 @@ def user_logout(request):
 
 
 def profile(request):
-    return render(request, "users/profile.html")
+    if request.method == "POST":
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        if user_form.is_valid:
+            user_form.save()
+            return redirect("index")
+    user_form = UserUpdateForm(instance=request.user)
+
+    return render(
+        request,
+        "users/profile.html",
+        {"user_form": user_form},
+    )
