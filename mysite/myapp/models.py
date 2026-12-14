@@ -1,9 +1,13 @@
 from django.db import models
+from django.urls import reverse
 from django.utils.text import slugify
 
 
 # Create your models here.
 class Product(models.Model):
+    def get_absolute_url(self):
+        return reverse("detail", args=[self.slug])
+
     name = models.CharField(max_length=100)
     price = models.FloatField()
     description = models.TextField()
