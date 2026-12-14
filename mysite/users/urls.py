@@ -17,7 +17,7 @@ urlpatterns = [
     path(
         "email-verification-success",
         views.email_verification_success,
-        name="email-verifiaction-success",
+        name="email-verification-success",
     ),
     path(
         "email-verification-failed",
