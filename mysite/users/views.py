@@ -80,3 +80,7 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect("index")
+
+
+def profile(request):
+    return render(request, "users/profile.html")
