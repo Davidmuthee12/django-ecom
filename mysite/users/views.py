@@ -42,7 +42,7 @@ def email_verification(request):
 
 
 def email_verification_sent(request):
-    pass
+    return render(request, "users/email-verification-sent.html")
 
 
 def email_verification_success(request):

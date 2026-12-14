@@ -2,7 +2,7 @@ from django.contrib.auth.tokens import PasswordResetTokenGenerator
 from six import text_type
 
 
-class EmailVerificationTokenGenerator:
+class EmailVerificationTokenGenerator(PasswordResetTokenGenerator):
     def _make_hash_value(self, user, timestamp):
         user_id = text_type(user.pk)
         ts = text_type(timestamp)
