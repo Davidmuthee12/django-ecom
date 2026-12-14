@@ -34,3 +34,12 @@ def cart_delete(request):
         cart_quantity = cart.__len__()
         cart_total = cart.get_total_price()
         return JsonResponse({"qty": cart_quantity, "total": cart_total})
+
+
+def cart_update(request):
+    cart = Cart(request)
+    if request.method == "POST":
+        product_id = request.POST.get("product_id")
+        product_quantity = request.POST.get("product_quantity")
+        cart.update(product=product_id, qty=product_quantity)
+        return JsonResponse({"message": "product updated"})
