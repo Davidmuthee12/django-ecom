@@ -45,6 +45,9 @@
         $.ajax({
             type:"POST",
             url:"{% url 'cart_add' %}",
+            data: {
+                csrfmiddlewaretoken:"{{csrf_token}}",
+            }
         })
     })
 </script>
