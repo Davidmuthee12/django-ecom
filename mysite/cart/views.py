@@ -5,4 +5,9 @@ from django.shortcuts import render
 # Create your views here.
 def cart_add(request):
     print("Add to cart button clicked")
+    if request.method == "POST":
+        product_id = request.POST.get("product_id")
+        product_quantity = request.POST.get("product_quantity")
+        print("cart product has ID: ", product_id)
+        print("Product quantity is: ", product_quantity)
     return JsonResponse({"message": "Add to cart button clicked"})
