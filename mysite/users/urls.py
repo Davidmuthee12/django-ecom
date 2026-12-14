@@ -24,5 +24,5 @@ urlpatterns = [
         views.email_verification_failed,
         name="email-verification-failed",
     ),
-    path("login", views.login, name="login"),
+    path("login", views.user_login, name="login"),
 ]
