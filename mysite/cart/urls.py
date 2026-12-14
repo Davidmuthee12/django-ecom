@@ -7,5 +7,6 @@ urlpatterns = [
         "add",
         views.cart_add,
         name="cart_add",
-    )
+    ),
+    path("cart-overview", views.cart_overview, name="cart-overview"),
 ]
