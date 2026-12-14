@@ -59,3 +59,7 @@ def email_verification_success(request):
 
 def email_verification_failed(request):
     return render(request, "users/email-verification-failed.html")
+
+
+def login(request):
+    return render(request, "users/login.html")
