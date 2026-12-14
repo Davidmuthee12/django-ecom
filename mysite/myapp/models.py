@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 # Create your models here.
@@ -7,6 +8,11 @@ class Product(models.Model):
     price = models.FloatField()
     description = models.TextField()
     image = models.ImageField(upload_to="images/")
-    slug = models.SlugField(max_length=100)
+    slug = models.SlugField(unique=True, blank=True)
     stock = models.IntegerField()
     active = models.BooleanField()
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
