@@ -14,6 +14,11 @@ class Cart:
     def __len__(self):
         return sum(int(item["qty"]) for item in self.cart.values())
 
+    def get_total_price(self):
+        return sum(
+            Decimal(item["price"]) * Decimal(item["qty"]) for item in self.cart.values()
+        )
+
     def __iter__(self):
         product_ids = self.cart.keys()
         products = Product.objects.filter(id__in=product_ids)
