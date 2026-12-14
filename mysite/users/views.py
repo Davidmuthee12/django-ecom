@@ -17,6 +17,7 @@ def register(request):
             # email verification logic
             subject = "Verify your email to activate account"
             message = ""
+
             return redirect("index")
     return render(request, "users/register.html", {"form": form})
 
