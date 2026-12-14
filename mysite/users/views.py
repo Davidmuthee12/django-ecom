@@ -75,3 +75,8 @@ def user_login(request):
                 return redirect("index")
 
     return render(request, "users/login.html", {"form": form})
+
+
+def user_logout(request):
+    logout(request)
+    return redirect("index")

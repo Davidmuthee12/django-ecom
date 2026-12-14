@@ -109,6 +109,13 @@
         <!-- Hamburger Menu (Mobile) -->
         <button class="md:hidden text-gray-600 hover:text-blue-600">☰</button>
       </div>
+      <div>
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}" class="text-white font-bold">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}" class="text-white font-bold">Login</a>
+        {% endif %}
+      </div>
     </nav>
     {% block body %} 
     {% endblock %}
